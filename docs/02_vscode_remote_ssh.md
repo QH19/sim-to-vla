@@ -30,3 +30,16 @@
 * **更换实例与清理旧配置**：
   * 同一台实例关机再开机一般无需重配（若端口变化，直接修改 `C:\Users\<用户名>\.ssh\config` 中的 `Port` 即可）。
   * 克隆或新建实例会新增一条配置（不会覆盖旧记录）。若要删除已销毁的旧实例记录，按 `Ctrl + Shift + P` → **`Remote-SSH: Open SSH Configuration File`** → 打开 `.ssh/config`，直接删掉对应 `Host ...` 及其下方缩进的那几行并保存即可。
+
+---
+
+## 4. 常见排错：文件树一直转圈 / 端口转发回车无效
+* **现象**：SSH 连接已建立，但左侧文件浏览器长时间转圈，底部 `Ports` 面板输入 `6006` 回车后消失。
+* **原因**：VS Code Remote-SSH 默认开启的新连接协议（`useExecServer`）在部分 Docker 容器环境下会卡死。
+* **解决方法**：
+  1. 点击 VS Code 左下角齿轮图标 → **设置（Settings）**（或 `Ctrl + ,`），搜索 **`useExecServer`**，取消勾选 **`Remote.SSH: Use Exec Server`**。
+  2. 在服务器终端清理残留进程后重连：
+     ```bash
+     pkill -f vscode-server
+     rm -rf ~/.vscode-server/cli/servers/*
+     ```
