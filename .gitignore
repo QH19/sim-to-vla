@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Model weights & checkpoints
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+*.h5
+
+# Datasets & large artifacts
+datasets/
+data/
+*.parquet
+*.hdf5
+*.bag
+*.mcap
+*.usd
+*.usda
+*.usdc
+*.usdz
+
+# Training logs & outputs
+logs/
+outputs/
+wandb/
+runs/
+events.out.tfevents.*
+
+# Large raw videos (keep small GIFs/plots in assets/)
+*.mp4
+*.avi
+*.mkv
+*.mov
+!assets/*.gif
+!assets/*.png
+!assets/*.jpg
