@@ -172,15 +172,15 @@ $$r = \exp\left( - \frac{(v_x^{\text{cmd}} - v_x^{\text{body}})^2 + (v_y^{\text{
 
 ---
 
-## 8. Sim-to-Real 进阶设计与定量对拍思路
+## 8. Sim-to-Real 进阶设计与定量对照评测思路
 
 ### 8.1 非对称 Actor-Critic（特权信息）
 * **痛点**：真机上 `base_lin_vel`（IMU 积分易漂移、打滑时运动学反推失准）和完美 `height_scan` 均难以直接获取。
 * **解法**：部署时只保留 Actor、扔掉 Critic。在 `ObservationsCfg` 中同时声明 `policy`（仅本体可测观测，加噪）和 `critic`（继承本体观测 + 追加 `base_lin_vel`、`height_scan`、真实摩擦/外力等无噪特权真值）。`RslRlVecEnvWrapper` 与 `rsl_rl` 会自动按组名分发，无需改动 PPO 代码。
 
-### 8.2 OOD 压力测试定量对拍
+### 8.2 OOD 压力测试定量对照评测
 * **为什么不能直接比训练曲线的 `mean_reward`**：Baseline（温室）与强 DR（魔鬼考场）训练难度不同，强 DR 训练分往往更低。
-* **控制变量对拍方案**：将不同策略（`model_1499.pt`）放入**同一套测试场**、固定种子跑满 1000 步（20s），设置 3 档考场：
+* **控制变量对照评测方案**：将不同策略（`model_1499.pt`）放入**同一套测试场**、固定种子跑满 1000 步（20s），设置 3 档考场：
   1. **Nominal（正常路况）**：摩擦 `0.8`、无推搡（验证强 DR 基本盘未退化）。
   2. **Slippery（低摩擦冰面）**：摩擦 `0.2 ~ 0.3`（测抗打滑）。
   3. **Heavy Push（持续强推搡）**：每 4s 给 `±0.8 m/s` 冲击（测抗外力救回）。
@@ -195,4 +195,4 @@ $$r = \exp\left( - \frac{(v_x^{\text{cmd}} - v_x^{\text{body}})^2 + (v_y^{\text{
    * 提高 `feet_air_time`（如 `0.01 → 0.25`）、启用 `flat_orientation_l2`（如 `-1.0`）或增大 `action_rate_l2`（如 `-0.01 → -0.05`），观察步态抬腿高度、机身平稳度与能耗的 trade-off。
 2. **实验组 B（强 Domain Randomization）**：
    * 真正打开摩擦随机 `(0.3, 1.2)` + 行进间推力干扰 `push_robot`（每 8–12s 给机身随机速度冲击 `±0.5 m/s`）+ 质心偏移 `base_com`；
-   * 在**强扰动测试场景**（低摩擦冰面 + 持续推搡）下，对拍「Baseline vs. 强 DR 策略」的存活率与速度跟踪误差（完美复刻你在 `AP` 里的“对拍评测”思路！）。
+   * 在**强扰动测试场景**（低摩擦冰面 + 持续推搡）下，做「Baseline vs. 强 DR 策略」的存活率与速度跟踪误差定量对照评测。
