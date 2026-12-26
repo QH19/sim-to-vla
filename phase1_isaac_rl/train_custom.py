@@ -59,4 +59,7 @@ if __name__ == "__main__":
             f"Cannot find IsaacLab train.py at {train_script}. "
             "Set ISAACLAB_PATH env var if your IsaacLab is in a different directory."
         )
+    train_dir = str(train_script.parent)
+    if train_dir not in sys.path:
+        sys.path.insert(0, train_dir)
     runpy.run_path(str(train_script), run_name="__main__")
