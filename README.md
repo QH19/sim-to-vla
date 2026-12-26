@@ -10,9 +10,26 @@
 
 - [x] **阶段一 · 里程碑 1**：AutoDL `RTX 4090` 上完成 `Isaac Sim 4.5.0` + `IsaacLab v2.1.1` + `rsl_rl` 环境部署与冒烟验证
 - [x] **阶段一 · 里程碑 2**：跑通 Unitree Go2 崎岖地形 Baseline（1500 轮，`mean_reward = 22.63`，`mean_episode_length = 954.73 / 1000`）
-- [ ] **阶段一 · 里程碑 3**：Reward Shaping 与强 Domain Randomization（摩擦 / `push_robot` / `base_com`）对拍实验
+- [x] **阶段一 · 里程碑 3**：完成 **Exp A（Reward Shaping）** 与 **Exp B（Strong DR）** 训练，并基于统一 OOD 压力测试（`nominal` / `slippery` / `heavy_push` / `extreme`）完成三方定量对比实验
 - [ ] **阶段二**：`LeRobot` 框架下的 ACT vs. Diffusion Policy 复现与对比
 - [ ] **阶段三**：$\pi_0$ (`openpi`) 架构精读与 LIBERO LoRA 微调
+
+---
+
+## 阶段一核心成果：Unitree Go2 崎岖地形 OOD 对比实验
+
+基于 `IsaacLab v2.1.1` + `rsl_rl` PPO（`4096 envs × 1500 iters`），在统一压力测试场（`512 envs × 20s`，固定 `seed=42`）下对比了官方 **Baseline**、**Exp A（Reward Shaping）** 与 **Exp B（Strong DR）**：
+
+![Phase 1 Unitree Go2 OOD Comparison](assets/phase1_go2_ood_comparison.png)
+
+| 测试场景 | Baseline 存活率 / 平滑度 | Exp A: Reward Shaping | Exp B: Strong DR |
+| :--- | :---: | :---: | :---: |
+| **`nominal`（正常路况）** | **94.92%** / `1.68` | 92.97% / **`1.19 (↓29.4%)`** | 92.38% / `1.78` |
+| **`slippery`（低摩擦冰面）** | 60.16% / `2.65` | 41.41% / **`2.33`** | **`78.52% (+18.36%)`** / `2.37` |
+| **`heavy_push`（高摩擦强推）** | **91.80%** / `1.83` | 89.45% / **`1.30 (↓28.6%)`** | 89.26% / `1.93` |
+| **`extreme`（冰面+强推+质心）** | 50.78% / `2.86` | 36.13% / **`2.39`** | **`73.24% (+22.46%)`** / `2.46` |
+
+* **核心结论**：**Reward Shaping** 将正常/强推场景的动作抖动（Action Rate L2）降低了约 **29%**，但单靠调奖励无法解决低摩擦打滑失稳；**Strong DR** 在冰面与混合极端 OOD 场景下将 20s 存活率分别提升 **`+18.36%`** 和 **`+22.46%`**，以极小的标称代价（`-2.54%`）换取了显著的 Sim-to-Real 鲁棒性增益。
 
 ---
 
