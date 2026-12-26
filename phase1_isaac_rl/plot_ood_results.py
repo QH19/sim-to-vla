@@ -10,7 +10,7 @@ import numpy as np
 def main() -> None:
     repo_root = Path(__file__).resolve().parent.parent
     jsonl_path = repo_root / "phase1_isaac_rl" / "results" / "ood_results.jsonl"
-    out_path = repo_root / "assets" / "phase1_go2_ood_comparison.png"
+    out_path = repo_root / "assets" / "phase1" / "phase1_go2_ood_comparison.png"
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
     records = []

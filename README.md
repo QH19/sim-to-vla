@@ -20,7 +20,7 @@
 
 基于 `IsaacLab v2.1.1` + `rsl_rl` PPO（`4096 envs × 1500 iters`），在统一压力测试场（`512 envs × 20s`，固定 `seed=42`）下对比了官方 **Baseline**、**Exp A（Reward Shaping）** 与 **Exp B（Strong DR）**：
 
-![Phase 1 Unitree Go2 OOD Comparison](assets/phase1_go2_ood_comparison.png)
+![Phase 1 Unitree Go2 OOD Comparison](assets/phase1/phase1_go2_ood_comparison.png)
 
 | 测试场景 | Baseline 存活率 / 平滑度 | Exp A: Reward Shaping | Exp B: Strong DR |
 | :--- | :---: | :---: | :---: |
@@ -37,7 +37,7 @@
 
 * [CONTEXT.md](CONTEXT.md) — 项目背景、技术目标与协作规范
 * [ROADMAP.md](ROADMAP.md) — 冲刺路线图
-* [docs/01_isaac_env_setup.md](docs/01_isaac_env_setup.md) — Isaac Sim & Isaac Lab 环境部署与踩坑记录
-* [docs/02_vscode_remote_ssh.md](docs/02_vscode_remote_ssh.md) — VS Code Remote-SSH 连接 AutoDL 与排错指南
-* [docs/03_go2_mdp_notes.md](docs/03_go2_mdp_notes.md) — Unitree Go2 崎岖地形 MDP 源码笔记
+* [docs/phase1/01_isaac_env_setup.md](docs/phase1/01_isaac_env_setup.md) — Isaac Sim & Isaac Lab 环境部署与踩坑记录
+* [docs/phase1/02_vscode_remote_ssh.md](docs/phase1/02_vscode_remote_ssh.md) — VS Code Remote-SSH 连接 AutoDL 与排错指南
+* [docs/phase1/03_go2_mdp_notes.md](docs/phase1/03_go2_mdp_notes.md) — Unitree Go2 崎岖地形 MDP 源码笔记
 * [docs/experiment_log.md](docs/experiment_log.md) — 实验流水账（命令 / 超参 / 指标 / 排错）
