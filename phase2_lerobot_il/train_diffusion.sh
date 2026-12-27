@@ -34,11 +34,11 @@ lerobot-train \
     --env.task=AlohaTransferCube-v0 \
     --steps="${STEPS}" \
     --batch_size="${BATCH_SIZE}" \
-    --eval_freq="${EVAL_FREQ}" \
+    --env_eval_freq="${EVAL_FREQ}" \
     --save_freq="${SAVE_FREQ}" \
     --eval.n_episodes=50 \
     --eval.batch_size=10 \
     --seed="${SEED}" \
-    --wandb.enable=false \
+    --trackio.enable=false \
     --output_dir="${OUT_DIR}" \
     --job_name=diffusion_aloha_transfer_cube
