@@ -33,7 +33,7 @@
     --max_iterations 1500 \
     --headless
   ```
-* **关键配置说明**（详见 [phase1/03_go2_mdp_notes.md](phase1/03_go2_mdp_notes.md)）：
+* **关键配置说明**（详见 [03_go2_mdp_notes.md](03_go2_mdp_notes.md)）：
   * 控制频率 50 Hz（`sim.dt=0.005`, `decimation=4`），单局 1000 步（20s）
   * 观测 235 维（含 187 维 `height_scan`），动作 12 维关节位置残差（`scale=0.25`）
   * **DR 状态**：官方默认仅启用 `add_base_mass=(-1.0, 3.0)` 和观测加噪；摩擦随机化区间退化为定值（`static=0.8, dynamic=0.6`），`push_robot` 和 `base_com` 均为 `None`

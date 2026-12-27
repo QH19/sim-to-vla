@@ -40,4 +40,7 @@
 * [docs/phase1/01_isaac_env_setup.md](docs/phase1/01_isaac_env_setup.md) — Isaac Sim & Isaac Lab 环境部署与踩坑记录
 * [docs/phase1/02_vscode_remote_ssh.md](docs/phase1/02_vscode_remote_ssh.md) — VS Code Remote-SSH 连接 AutoDL 与排错指南
 * [docs/phase1/03_go2_mdp_notes.md](docs/phase1/03_go2_mdp_notes.md) — Unitree Go2 崎岖地形 MDP 源码笔记
-* [docs/experiment_log.md](docs/experiment_log.md) — 实验流水账（命令 / 超参 / 指标 / 排错）
+* [docs/phase1/experiment_log.md](docs/phase1/experiment_log.md) — 阶段一实验流水账（Baseline / Exp A / Exp B 与 OOD 对比）
+* [docs/phase2/01_imitation_learning_and_lerobot.md](docs/phase2/01_imitation_learning_and_lerobot.md) — 模仿学习基础、`LeRobot` 框架与 MuJoCo 仿真
+* [docs/phase2/02_act_notes.md](docs/phase2/02_act_notes.md) — ACT（Action Chunking with Transformers）核心原理笔记
+* [docs/phase2/03_diffusion_policy_notes.md](docs/phase2/03_diffusion_policy_notes.md) — Diffusion Policy 核心原理与易混点笔记
