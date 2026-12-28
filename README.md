@@ -11,7 +11,7 @@
 - [x] **阶段一 · 里程碑 1**：AutoDL `RTX 4090` 上完成 `Isaac Sim 4.5.0` + `IsaacLab v2.1.1` + `rsl_rl` 环境部署与冒烟验证
 - [x] **阶段一 · 里程碑 2**：跑通 Unitree Go2 崎岖地形 Baseline（1500 轮，`mean_reward = 22.63`，`mean_episode_length = 954.73 / 1000`）
 - [x] **阶段一 · 里程碑 3**：完成 **Exp A（Reward Shaping）** 与 **Exp B（Strong DR）** 训练，并基于统一 OOD 压力测试（`nominal` / `slippery` / `heavy_push` / `extreme`）完成三方定量对比实验
-- [ ] **阶段二**：`LeRobot` 框架下的 ACT vs. Diffusion Policy 复现与对比
+- [x] **阶段二**：`LeRobot` 框架下的 ACT（**78.0%**）vs. Diffusion Policy（**74.0%**）在 `AlohaTransferCube-v0` 上的复现与对照评测
 - [ ] **阶段三**：$\pi_0$ (`openpi`) 架构精读与 LIBERO LoRA 微调
 
 ---
@@ -33,6 +33,21 @@
 
 ---
 
+## 阶段二核心成果：ALOHA 双臂操作 ACT vs. Diffusion Policy 对比实验
+
+基于 `LeRobot 0.7.2` + MuJoCo 3D 仿真环境 `AlohaTransferCube-v0`（`lerobot/aloha_sim_transfer_cube_human`，50 条人类演示），在统一 50 局评测协议（固定 `seed=42`）下对比了 **ACT** 与 **Diffusion Policy (DDIM-16)**：
+
+![Phase 2 ALOHA ACT vs Diffusion Policy](assets/phase2/phase2_aloha_act_vs_diffusion.png)
+
+| 策略 | 训练步数 / 显存 | 成功率 (`pc_success`) ↑ | 平均最高分 (`0–4`) ↑ | 50 局评测耗时 ↓ | Rollout 演示 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **ACT** | `100k` / `~3 GB` | **78.0%**（39 / 50） | **3.42** | **128.56 s** | ![ACT Demo](assets/phase2/act_aloha_demo.gif) |
+| **Diffusion Policy (DDIM-16)** | `80k` / `~12.7 GB` | **74.0%**（37 / 50） | 3.10 | 137.47 s | ![DP Demo](assets/phase2/dp_aloha_demo.gif) |
+
+* **核心结论**：在小样本（50 demos）高精度双臂协同任务上，**ACT** 凭借长动作块（`chunk_size=100`）与 L1 损失以 **78.0%** 略胜一筹，且显存仅 ~3 GB、训练更快；**Diffusion Policy** 在 **DDIM-16 步去噪 + 滚动时域（$T_p=16, T_a=8$）** 下同样取得 **74.0%** 高成功率，50 局总耗时仅比 ACT 多约 7%，验证了 DDIM 加速在实时控制中的工程可行性。
+
+---
+
 ## 文档导航
 
 * [CONTEXT.md](CONTEXT.md) — 项目背景、技术目标与协作规范
@@ -44,3 +59,4 @@
 * [docs/phase2/01_imitation_learning_and_lerobot.md](docs/phase2/01_imitation_learning_and_lerobot.md) — 模仿学习基础、`LeRobot` 框架与 MuJoCo 仿真
 * [docs/phase2/02_act_notes.md](docs/phase2/02_act_notes.md) — ACT（Action Chunking with Transformers）核心原理笔记
 * [docs/phase2/03_diffusion_policy_notes.md](docs/phase2/03_diffusion_policy_notes.md) — Diffusion Policy 核心原理与易混点笔记
+* [docs/phase2/experiment_log.md](docs/phase2/experiment_log.md) — 阶段二实验流水账（ALOHA ACT vs. Diffusion Policy 对照评测）

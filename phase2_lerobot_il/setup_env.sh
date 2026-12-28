@@ -22,9 +22,9 @@ if command -v apt-get >/dev/null 2>&1; then
     apt-get update -qq && apt-get install -y -qq libegl1-mesa-dev libgles2-mesa-dev ffmpeg >/dev/null 2>&1 || true
 fi
 
-echo "=== [3/4] 安装 LeRobot (含 aloha 仿真与 diffusion 依赖) ==="
+echo "=== [3/4] 安装 LeRobot (含 aloha 仿真、diffusion 与 training 依赖) ==="
 pip install --upgrade pip
-pip install "lerobot[aloha,diffusion]"
+pip install "lerobot[aloha,diffusion,training]"
 
 echo "=== [4/4] 冒烟验证（CUDA / MuJoCo EGL / gym-aloha / diffusers） ==="
 export MUJOCO_GL=egl
