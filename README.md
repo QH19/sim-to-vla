@@ -60,3 +60,6 @@
 * [docs/phase2/02_act_notes.md](docs/phase2/02_act_notes.md) — ACT（Action Chunking with Transformers）核心原理笔记
 * [docs/phase2/03_diffusion_policy_notes.md](docs/phase2/03_diffusion_policy_notes.md) — Diffusion Policy 核心原理与易混点笔记
 * [docs/phase2/experiment_log.md](docs/phase2/experiment_log.md) — 阶段二实验流水账（ALOHA ACT vs. Diffusion Policy 对照评测）
+* [docs/phase3/01_pi0_architecture.md](docs/phase3/01_pi0_architecture.md) — $\pi_0$ 双专家 VLA 架构与 KV Cache 笔记
+* [docs/phase3/02_flow_matching_notes.md](docs/phase3/02_flow_matching_notes.md) — Flow Matching（流匹配）原理笔记（初稿）
+* [docs/phase3/03_lora_notes.md](docs/phase3/03_lora_notes.md) — LoRA 微调原理与 $\pi_0$ 适配笔记（初稿）
